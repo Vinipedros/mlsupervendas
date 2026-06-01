@@ -14,6 +14,11 @@ import {
   MessageCircle,
 } from "lucide-react";
 
+import foneImg from "@/assets/fone-bluetooth.jpg";
+import airFryerImg from "@/assets/air-fryer.jpg";
+import smartTvImg from "@/assets/smart-tv.jpg";
+import smartphoneImg from "@/assets/smartphone.jpg";
+
 const WHATSAPP_URL = "https://chat.whatsapp.com/CLpyNGRekq2Jjx5PxH3Nxa?mode=gi_t";
 
 export const Route = createFileRoute("/")({
