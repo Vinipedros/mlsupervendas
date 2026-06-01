@@ -14,6 +14,11 @@ import {
   MessageCircle,
 } from "lucide-react";
 
+import foneImg from "@/assets/fone-bluetooth.jpg";
+import airFryerImg from "@/assets/air-fryer.jpg";
+import smartTvImg from "@/assets/smart-tv.jpg";
+import smartphoneImg from "@/assets/smartphone.jpg";
+
 const WHATSAPP_URL = "https://chat.whatsapp.com/CLpyNGRekq2Jjx5PxH3Nxa?mode=gi_t";
 
 export const Route = createFileRoute("/")({
@@ -132,10 +137,48 @@ function Landing() {
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-muted-foreground">
-            <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> +12.000 membros ativos</span>
+            <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> +1.000 membros ativos</span>
             <span className="flex items-center gap-2"><Tag className="h-4 w-4 text-primary" /> Até 80% OFF</span>
             <span className="flex items-center gap-2"><Bell className="h-4 w-4 text-primary" /> Alertas em tempo real</span>
           </div>
+        </div>
+      </section>
+
+      {/* Product showcase */}
+      <section className="mx-auto max-w-6xl px-4 pb-20">
+        <h2 className="text-center text-3xl sm:text-4xl font-black">Últimos achadinhos do grupo</h2>
+        <p className="mt-3 text-center text-sm sm:text-base text-muted-foreground">
+          Essas ofertas esgotaram em minutos. Só quem estava no VIP conseguiu comprar.
+        </p>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { img: foneImg, name: "Fone Bluetooth Premium", oldPrice: "R$ 129,90", price: "R$ 29,90", off: "77%", tag: "ERRO DE PREÇO" },
+            { img: airFryerImg, name: "Air Fryer 4L Digital", oldPrice: "R$ 499,00", price: "R$ 189,90", off: "62%", tag: "PROMOÇÃO RELÂMPAGO" },
+            { img: smartTvImg, name: "Smart TV 50\" 4K", oldPrice: "R$ 2.899,00", price: "R$ 1.499,00", off: "48%", tag: "ABAIXO DO CUSTO" },
+            { img: smartphoneImg, name: "Smartphone Android 128GB", oldPrice: "R$ 1.999,00", price: "R$ 899,00", off: "55%", tag: "CUPOM SECRETO" },
+          ].map((p) => (
+            <div key={p.name} className="rounded-2xl border border-border bg-card overflow-hidden transition hover:border-primary/50 hover:-translate-y-1">
+              <div className="relative">
+                <img src={p.img} alt={p.name} loading="lazy" className="h-48 w-full object-cover" />
+                <span className="absolute top-3 left-3 rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold text-accent-foreground">
+                  {p.tag}
+                </span>
+                <span className="absolute top-3 right-3 rounded-full bg-whatsapp px-2.5 py-1 text-[10px] font-bold text-whatsapp-foreground">
+                  -{p.off}
+                </span>
+              </div>
+              <div className="p-5">
+                <h3 className="text-sm font-bold">{p.name}</h3>
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="text-xs text-muted-foreground line-through">{p.oldPrice}</span>
+                  <span className="text-lg font-black text-primary">{p.price}</span>
+                </div>
+                <p className="mt-2 text-[10px] text-muted-foreground flex items-center gap-1">
+                  <Flame className="h-3 w-3 text-accent" /> Esgotou em minutos no grupo
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
