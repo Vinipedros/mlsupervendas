@@ -137,7 +137,7 @@ function Landing() {
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-muted-foreground">
-            <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> +12.000 membros ativos</span>
+            <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> +1.000 membros ativos</span>
             <span className="flex items-center gap-2"><Tag className="h-4 w-4 text-primary" /> Até 80% OFF</span>
             <span className="flex items-center gap-2"><Bell className="h-4 w-4 text-primary" /> Alertas em tempo real</span>
           </div>
