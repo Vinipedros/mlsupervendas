@@ -1,7 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { MessageCircle, ShieldCheck, Flame, Clock, CheckCircle2 } from "lucide-react";
+import { captureUtms, getUtms, track } from "@/lib/tracking";
 
 const WHATSAPP_URL = "https://chat.whatsapp.com/CLpyNGRekq2Jjx5PxH3Nxa?mode=gi_t";
 
@@ -13,41 +14,47 @@ const schema = z.object({
     .min(10, "Informe um WhatsApp válido")
     .max(20, "WhatsApp inválido")
     .regex(/^[0-9()\s\-+]+$/, "Use apenas números"),
+  consent: z.literal(true, { message: "É necessário aceitar para continuar" }),
 });
 
 export const Route = createFileRoute("/cadastro")({
   component: CadastroPage,
   head: () => ({
     meta: [
-      { title: "Cadastro VIP — ML Super Vendas" },
+      { title: "Cadastro VIP — Receba achadinhos do Mercado Livre" },
       {
         name: "description",
         content:
-          "Cadastre-se e entre no grupo VIP do WhatsApp da ML Super Vendas. Achadinhos, cupons e ofertas relâmpago do Mercado Livre.",
+          "Cadastre-se em 30 segundos e entre no grupo VIP do WhatsApp da ML Super Vendas. Achadinhos, cupons e ofertas relâmpago do Mercado Livre.",
       },
       { property: "og:title", content: "Cadastro VIP — ML Super Vendas" },
-      {
-        property: "og:description",
-        content: "Garanta sua vaga no grupo VIP do WhatsApp e receba os melhores achadinhos do Mercado Livre.",
-      },
+      { property: "og:description", content: "Garanta sua vaga no grupo VIP do WhatsApp." },
+      { property: "og:url", content: "https://mlsupervendas.lovable.app/cadastro" },
     ],
+    links: [{ rel: "canonical", href: "https://mlsupervendas.lovable.app/cadastro" }],
   }),
 });
 
 function CadastroPage() {
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [errors, setErrors] = useState<{ name?: string; whatsapp?: string }>({});
+  const [consent, setConsent] = useState(false);
+  const [errors, setErrors] = useState<{ name?: string; whatsapp?: string; consent?: string }>({});
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
+  useEffect(() => {
+    captureUtms();
+    track("view_content", { page: "cadastro" });
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const result = schema.safeParse({ name, whatsapp });
+    const result = schema.safeParse({ name, whatsapp, consent });
     if (!result.success) {
-      const fieldErrors: { name?: string; whatsapp?: string } = {};
+      const fieldErrors: typeof errors = {};
       for (const issue of result.error.issues) {
-        const key = issue.path[0] as "name" | "whatsapp";
+        const key = issue.path[0] as keyof typeof errors;
         fieldErrors[key] = issue.message;
       }
       setErrors(fieldErrors);
@@ -55,8 +62,8 @@ function CadastroPage() {
     }
     setErrors({});
     setSubmitting(true);
+    track("lead", { name, whatsapp, ...getUtms() });
     setDone(true);
-    // Pequeno delay para o usuário ver a confirmação antes do redirect
     setTimeout(() => {
       window.location.href = WHATSAPP_URL;
     }, 1200);
@@ -121,6 +128,22 @@ function CadastroPage() {
                 )}
               </div>
 
+              <label className="flex items-start gap-2 text-xs text-muted-foreground">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-whatsapp"
+                />
+                <span>
+                  Autorizo receber mensagens com promoções e li a{" "}
+                  <Link to="/privacidade" className="text-primary underline">Política de Privacidade</Link>.
+                </span>
+              </label>
+              {errors.consent && (
+                <p className="-mt-2 text-xs font-medium text-destructive">{errors.consent}</p>
+              )}
+
               <button
                 type="submit"
                 disabled={submitting}
@@ -132,7 +155,7 @@ function CadastroPage() {
 
               <div className="flex items-center justify-center gap-2 pt-1 text-xs text-muted-foreground">
                 <ShieldCheck className="h-4 w-4" />
-                <span>100% seguro. Sem spam. Cancele quando quiser.</span>
+                <span>100% seguro · LGPD · Cancele quando quiser</span>
               </div>
             </form>
           ) : (
@@ -144,6 +167,7 @@ function CadastroPage() {
               </p>
               <a
                 href={WHATSAPP_URL}
+                onClick={() => track("click_whatsapp", { source: "cadastro_confirm" })}
                 className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-cta px-5 py-3 text-sm font-bold text-whatsapp-foreground shadow-cta"
               >
                 <MessageCircle className="h-4 w-4" />
