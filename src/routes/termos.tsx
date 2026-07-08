@@ -11,6 +11,11 @@ export const Route = createFileRoute("/termos")({
           "Termos de uso da ML Super Vendas e do grupo VIP de achadinhos do ecommerce.",
       },
       { property: "og:title", content: "Termos de Uso — ML Super Vendas" },
+      {
+        property: "og:description",
+        content:
+          "Termos de uso da ML Super Vendas e do grupo VIP de achadinhos e cupons enviados no WhatsApp.",
+      },
       { property: "og:url", content: "https://mlsupervendas.lovable.app/termos" },
     ],
     links: [{ rel: "canonical", href: "https://mlsupervendas.lovable.app/termos" }],
