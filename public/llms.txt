@@ -1,0 +1,12 @@
+# ML Super Vendas
+
+> Grupo VIP no WhatsApp com achadinhos, cupons secretos e erros de preço enviados todos os dias. 100% gratuito.
+
+A ML Super Vendas é uma comunidade brasileira de garimpo de ofertas. Divulgamos promoções relâmpago, cupons e descontos absurdos através de um grupo VIP gratuito no WhatsApp, usando links de afiliado oficiais.
+
+## Pages
+
+- [Landing / Grupo VIP](/): Página principal com benefícios, prova social e CTA para entrar no grupo VIP do WhatsApp.
+- [Cadastro](/cadastro): Formulário curto de cadastro com redirecionamento para o convite do grupo VIP.
+- [Política de Privacidade](/privacidade): Como tratamos os dados dos cadastros, em conformidade com a LGPD.
+- [Termos de Uso](/termos): Termos de uso do site e do grupo VIP.

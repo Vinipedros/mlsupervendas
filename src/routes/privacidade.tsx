@@ -11,6 +11,11 @@ export const Route = createFileRoute("/privacidade")({
           "Política de privacidade da ML Super Vendas. Saiba como tratamos seus dados ao se cadastrar no grupo VIP do WhatsApp.",
       },
       { property: "og:title", content: "Política de Privacidade — ML Super Vendas" },
+      {
+        property: "og:description",
+        content:
+          "Como a ML Super Vendas trata seus dados ao se cadastrar no grupo VIP do WhatsApp — de acordo com a LGPD.",
+      },
       { property: "og:url", content: "https://mlsupervendas.lovable.app/privacidade" },
     ],
     links: [{ rel: "canonical", href: "https://mlsupervendas.lovable.app/privacidade" }],
@@ -60,8 +65,8 @@ function PrivacidadePage() {
 
           <h2 className="text-xl font-bold">4. Links de afiliado</h2>
           <p>
-            Os produtos divulgados no grupo VIP são links de afiliado oficiais do Mercado
-            Livre. Recebemos uma pequena comissão por compras realizadas, sem nenhum custo
+            Os produtos divulgados no grupo VIP são links de afiliado oficiais do ecommerce.
+            Recebemos uma pequena comissão por compras realizadas, sem nenhum custo
             extra para você.
           </p>
 
