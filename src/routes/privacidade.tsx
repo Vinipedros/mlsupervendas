@@ -47,7 +47,7 @@ function PrivacidadePage() {
           <h2 className="text-xl font-bold">2. Como usamos seus dados</h2>
           <ul className="list-disc pl-5">
             <li>Enviar o convite do grupo VIP no WhatsApp.</li>
-            <li>Informar sobre achadinhos, cupons e promoções do Mercado Livre.</li>
+            <li>Informar sobre achadinhos, cupons e promoções do ecommerce.</li>
             <li>Medir a eficácia das nossas campanhas (Meta Ads, Google Ads, TikTok Ads).</li>
           </ul>
 

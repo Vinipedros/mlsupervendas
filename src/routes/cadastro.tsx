@@ -21,11 +21,11 @@ export const Route = createFileRoute("/cadastro")({
   component: CadastroPage,
   head: () => ({
     meta: [
-      { title: "Cadastro VIP — Receba achadinhos do Mercado Livre" },
+      { title: "Cadastro VIP — Receba achadinhos do ecommerce" },
       {
         name: "description",
         content:
-          "Cadastre-se em 30 segundos e entre no grupo VIP do WhatsApp da ML Super Vendas. Achadinhos, cupons e ofertas relâmpago do Mercado Livre.",
+          "Cadastre-se em 30 segundos e entre no grupo VIP do WhatsApp da ML Super Vendas. Achadinhos, cupons e ofertas relâmpago do ecommerce.",
       },
       { property: "og:title", content: "Cadastro VIP — ML Super Vendas" },
       { property: "og:description", content: "Garanta sua vaga no grupo VIP do WhatsApp." },

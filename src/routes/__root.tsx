@@ -72,11 +72,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ML Super Vendas — Grupo VIP de Achadinhos do Mercado Livre" },
+      { title: "ML Super Vendas — Grupo VIP de Achadinhos do ecommerce" },
       {
         name: "description",
         content:
-          "Achadinhos, cupons e promoções relâmpago do Mercado Livre direto no seu WhatsApp. Entre no grupo VIP gratuito.",
+          "Achadinhos, cupons e promoções relâmpago do ecommerce direto no seu WhatsApp. Entre no grupo VIP gratuito.",
       },
       { property: "og:site_name", content: "ML Super Vendas" },
       { property: "og:type", content: "website" },

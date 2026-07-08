@@ -28,16 +28,16 @@ export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "Economize R$ 300+/mês — Grupo VIP do Mercado Livre | ML Super Vendas" },
+      { title: "Economize R$ 300+/mês — Grupo VIP do ecommerce | ML Super Vendas" },
       {
         name: "description",
         content:
-          "Receba achadinhos, cupons secretos e erros de preço do Mercado Livre antes de todo mundo. Grupo VIP no WhatsApp, 100% gratuito. Últimas vagas.",
+          "Receba achadinhos, cupons secretos e erros de preço do ecommerce antes de todo mundo. Grupo VIP no WhatsApp, 100% gratuito. Últimas vagas.",
       },
-      { property: "og:title", content: "Grupo VIP de Achadinhos do Mercado Livre — ML Super Vendas" },
+      { property: "og:title", content: "Grupo VIP de Achadinhos do ecommerce — ML Super Vendas" },
       {
         property: "og:description",
-        content: "Achadinhos, cupons e descontos absurdos do Mercado Livre direto no seu WhatsApp.",
+        content: "Achadinhos, cupons e descontos absurdos do ecommerce direto no seu WhatsApp.",
       },
       { property: "og:url", content: "https://mlsupervendas.lovable.app/" },
     ],
@@ -254,7 +254,7 @@ function Landing() {
             { icon: Tag, title: "Cupons secretos", desc: "Cupons que não aparecem pra todo mundo, só pra quem está no VIP." },
             { icon: ShoppingBag, title: "Achadinhos curados", desc: "Nada de spam. Só produtos testados e com desconto real." },
             { icon: Bell, title: "Alertas em tempo real", desc: "Notificação no WhatsApp no instante em que a oferta sobe." },
-            { icon: ShieldCheck, title: "Sem pegadinha", desc: "Links de afiliado oficiais do Mercado Livre. Compra segura." },
+            { icon: ShieldCheck, title: "Sem pegadinha", desc: "Links de afiliado oficiais do ecommerce. Compra segura." },
           ].map(({ icon: Icon, title, desc }) => (
             <div key={title} className="rounded-2xl border border-border bg-card p-6 transition hover:border-primary/50">
               <Icon className="h-8 w-8 text-primary" />
@@ -312,7 +312,7 @@ function Landing() {
           {[
             { n: "01", title: "Toque no botão", desc: "Você é levado direto pro nosso grupo VIP no WhatsApp." },
             { n: "02", title: "Ative as notificações", desc: "Pra não perder os achadinhos que somem em minutos." },
-            { n: "03", title: "Compre e economize", desc: "Recebe o link, abre no Mercado Livre e finaliza a compra." },
+            { n: "03", title: "Compre e economize", desc: "Recebe o link, abre no ecommerce e finaliza a compra." },
           ].map((step) => (
             <div key={step.n} className="rounded-2xl border border-border bg-card p-6">
               <span className="text-4xl font-black text-primary">{step.n}</span>
@@ -328,10 +328,10 @@ function Landing() {
         <h2 className="text-center text-3xl sm:text-4xl font-black">Perguntas frequentes</h2>
         <div className="mt-8 space-y-3">
           {[
-            { q: "É realmente grátis?", a: "Sim, 100% gratuito. Ganhamos uma pequena comissão do Mercado Livre quando você compra — sem custo extra pra você." },
+            { q: "É realmente grátis?", a: "Sim, 100% gratuito. Ganhamos uma pequena comissão do ecommerce quando você compra — sem custo extra pra você." },
             { q: "Vou receber spam? Quantas mensagens por dia?", a: "Em média 3 a 8 mensagens por dia, apenas com os melhores achadinhos. Só administradores postam." },
             { q: "É seguro dar meu WhatsApp?", a: "Sim. Seu número fica apenas dentro do grupo (igual qualquer outro grupo do WhatsApp) e seguimos a LGPD." },
-            { q: "Vou ser cobrado de algo?", a: "Nunca. Você compra direto no Mercado Livre pelo preço que aparece. Não cobramos mensalidade, taxa de entrada ou qualquer valor." },
+            { q: "Vou ser cobrado de algo?", a: "Nunca. Você compra direto no ecommerce pelo preço que aparece. Não cobramos mensalidade, taxa de entrada ou qualquer valor." },
             { q: "Posso sair quando quiser?", a: "Claro. É só sair do grupo no WhatsApp. Sem burocracia." },
             { q: "Por que tem limite de vagas?", a: "Pra manter a qualidade do grupo e o atendimento próximo de cada membro." },
           ].map((f) => (
@@ -381,7 +381,7 @@ function Landing() {
           <Link to="/cadastro" className="hover:text-primary hover:underline">Cadastro</Link>
         </div>
         <p className="mt-3">
-          © {new Date().getFullYear()} ML Super Vendas · Não somos afiliados oficiais do Mercado Livre. Usamos links de afiliado.
+          © {new Date().getFullYear()} ML Super Vendas · Não somos afiliados oficiais do ecommerce. Usamos links de afiliado.
         </p>
       </footer>
 
