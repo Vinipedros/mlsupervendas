@@ -155,8 +155,7 @@ function Landing() {
           </div>
 
           <h1 className="mt-6 text-3xl sm:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight">
-            Economize <span className="text-primary">R$ 300+ por mês</span> com achadinhos do Mercado Livre —
-            <br className="hidden sm:block" /> direto no seu WhatsApp.
+            Economia <span className="text-primary">direto no seu WhatsApp</span>
           </h1>
 
           <p className="mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground">
