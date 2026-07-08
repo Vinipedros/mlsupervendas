@@ -8,7 +8,7 @@ export const Route = createFileRoute("/termos")({
       {
         name: "description",
         content:
-          "Termos de uso da ML Super Vendas e do grupo VIP de achadinhos do Mercado Livre.",
+          "Termos de uso da ML Super Vendas e do grupo VIP de achadinhos do ecommerce.",
       },
       { property: "og:title", content: "Termos de Uso — ML Super Vendas" },
       { property: "og:url", content: "https://mlsupervendas.lovable.app/termos" },
@@ -33,8 +33,8 @@ function TermosPage() {
           <h2 className="text-xl font-bold">1. Sobre o serviço</h2>
           <p>
             A <strong>ML Super Vendas</strong> oferece, de forma gratuita, um grupo VIP no
-            WhatsApp com divulgação de ofertas, cupons e achadinhos do Mercado Livre. Não
-            somos afiliados oficiais nem representantes do Mercado Livre — atuamos como
+            WhatsApp com divulgação de ofertas, cupons e achadinhos do ecommerce. Não
+            somos afiliados oficiais nem representantes do ecommerce — atuamos como
             divulgadores através do programa de afiliados.
           </p>
 
@@ -43,7 +43,7 @@ function TermosPage() {
             As ofertas divulgadas podem esgotar, ter o preço alterado ou ser removidas pelo
             vendedor a qualquer momento. Não nos responsabilizamos pela disponibilidade,
             entrega ou qualidade dos produtos — toda a compra é realizada e gerenciada
-            diretamente pelo Mercado Livre.
+            diretamente pelo ecommerce.
           </p>
 
           <h2 className="text-xl font-bold">3. Conduta no grupo</h2>
