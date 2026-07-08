@@ -28,20 +28,55 @@ export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "Economize R$ 300+/mês — Grupo VIP do ecommerce | ML Super Vendas" },
+      { title: "Grupo VIP de Achadinhos no WhatsApp | ML Super Vendas" },
       {
         name: "description",
         content:
-          "Receba achadinhos, cupons secretos e erros de preço do ecommerce antes de todo mundo. Grupo VIP no WhatsApp, 100% gratuito. Últimas vagas.",
+          "Receba achadinhos, cupons secretos e erros de preço antes de todo mundo. Grupo VIP no WhatsApp, 100% gratuito. Últimas vagas.",
       },
-      { property: "og:title", content: "Grupo VIP de Achadinhos do ecommerce — ML Super Vendas" },
+      { property: "og:title", content: "Grupo VIP de Achadinhos no WhatsApp — ML Super Vendas" },
       {
         property: "og:description",
-        content: "Achadinhos, cupons e descontos absurdos do ecommerce direto no seu WhatsApp.",
+        content: "Achadinhos, cupons e descontos absurdos direto no seu WhatsApp.",
       },
       { property: "og:url", content: "https://mlsupervendas.lovable.app/" },
     ],
     links: [{ rel: "canonical", href: "https://mlsupervendas.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "ML Super Vendas",
+          url: "https://mlsupervendas.lovable.app/",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "ML Super Vendas",
+          url: "https://mlsupervendas.lovable.app/",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "É realmente grátis?", acceptedAnswer: { "@type": "Answer", text: "Sim, 100% gratuito. Ganhamos uma pequena comissão do ecommerce quando você compra — sem custo extra pra você." } },
+            { "@type": "Question", name: "Vou receber spam? Quantas mensagens por dia?", acceptedAnswer: { "@type": "Answer", text: "Em média 3 a 8 mensagens por dia, apenas com os melhores achadinhos. Só administradores postam." } },
+            { "@type": "Question", name: "É seguro dar meu WhatsApp?", acceptedAnswer: { "@type": "Answer", text: "Sim. Seu número fica apenas dentro do grupo (igual qualquer outro grupo do WhatsApp) e seguimos a LGPD." } },
+            { "@type": "Question", name: "Vou ser cobrado de algo?", acceptedAnswer: { "@type": "Answer", text: "Nunca. Você compra direto no ecommerce pelo preço que aparece. Não cobramos mensalidade, taxa de entrada ou qualquer valor." } },
+            { "@type": "Question", name: "Posso sair quando quiser?", acceptedAnswer: { "@type": "Answer", text: "Claro. É só sair do grupo no WhatsApp. Sem burocracia." } },
+            { "@type": "Question", name: "Por que tem limite de vagas?", acceptedAnswer: { "@type": "Answer", text: "Pra manter a qualidade do grupo e o atendimento próximo de cada membro." } },
+          ],
+        }),
+      },
+    ],
   }),
 });
 
