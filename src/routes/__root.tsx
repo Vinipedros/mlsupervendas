@@ -72,6 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "lJjVW42eFtMy0t9Hy-5D3zw0YxGIpFbT0XDz1IYIvo8" },
       { title: "ML Super Vendas — Grupo VIP de Achadinhos do ecommerce" },
       {
         name: "description",
