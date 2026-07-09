@@ -187,12 +187,12 @@ function Landing() {
           <span>·</span>
           <Link to="/cadastro" className="hover:text-primary">Cadastro</Link>
         </div>
-        <p className="mt-2">© {new Date().getFullYear()} ML Super Vendas</p>
+        <p className="mt-2 mb-24 sm:mb-2">© {new Date().getFullYear()} ML Super Vendas</p>
       </footer>
 
       {/* Sticky mobile CTA */}
-      <div className="fixed bottom-4 left-4 right-4 z-50 sm:hidden">
-        <CTA className="w-full" source="sticky_mobile" />
+      <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-primary/30 bg-background/95 px-4 py-3 backdrop-blur sm:hidden">
+        <CTA className="w-full !py-4 !text-base" source="sticky_mobile" />
       </div>
     </main>
   );
