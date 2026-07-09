@@ -78,10 +78,10 @@ function CTA({ label = "ENTRAR NO GRUPO VIP", className = "", source }: { label?
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => track("click_whatsapp", { source, label })}
-      className={`inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-bold text-whatsapp-foreground shadow-[var(--shadow-cta)] transition-transform hover:scale-[1.03] active:scale-100 animate-pulse-glow ${className}`}
+      className={`inline-flex items-center justify-center gap-3 rounded-full px-10 py-5 text-lg font-black uppercase tracking-wide text-whatsapp-foreground shadow-[var(--shadow-cta)] ring-4 ring-primary/25 transition-transform hover:scale-[1.04] active:scale-100 animate-pulse-glow ${className}`}
       style={{ background: "var(--gradient-cta)" }}
     >
-      <MessageCircle className="h-5 w-5" />
+      <MessageCircle className="h-6 w-6" />
       {label}
     </a>
   );
@@ -142,18 +142,28 @@ function Landing() {
             { img: smartTvImg, name: 'Smart TV 50"', price: "R$ 1.499", off: "-48%" },
             { img: smartphoneImg, name: "Smartphone 128GB", price: "R$ 899", off: "-55%" },
           ].map((p) => (
-            <div key={p.name} className="overflow-hidden rounded-2xl bg-card ring-1 ring-border transition hover:-translate-y-1 hover:ring-primary/50">
+            <a
+              key={p.name}
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("click_whatsapp", { source: "product_card", product: p.name })}
+              className="group block overflow-hidden rounded-2xl bg-card ring-1 ring-border transition hover:-translate-y-1 hover:ring-primary/60 hover:shadow-[var(--shadow-cta)]"
+            >
               <div className="relative">
-                <img src={p.img} alt={p.name} loading="lazy" className="h-40 w-full object-cover" />
+                <img src={p.img} alt={p.name} loading="lazy" className="h-40 w-full object-cover transition group-hover:scale-105" />
                 <span className="absolute top-2 right-2 rounded-full bg-accent px-2 py-0.5 text-[10px] font-black text-accent-foreground">
                   {p.off}
+                </span>
+                <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold text-primary-foreground opacity-0 transition group-hover:opacity-100">
+                  <MessageCircle className="h-3 w-3" /> Pegar no grupo
                 </span>
               </div>
               <div className="p-4">
                 <p className="text-xs text-muted-foreground">{p.name}</p>
                 <p className="mt-1 text-lg font-black text-primary">{p.price}</p>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </section>
@@ -177,12 +187,12 @@ function Landing() {
           <span>·</span>
           <Link to="/cadastro" className="hover:text-primary">Cadastro</Link>
         </div>
-        <p className="mt-2">© {new Date().getFullYear()} ML Super Vendas</p>
+        <p className="mt-2 mb-24 sm:mb-2">© {new Date().getFullYear()} ML Super Vendas</p>
       </footer>
 
       {/* Sticky mobile CTA */}
-      <div className="fixed bottom-4 left-4 right-4 z-50 sm:hidden">
-        <CTA className="w-full" source="sticky_mobile" />
+      <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-primary/30 bg-background/95 px-4 py-3 backdrop-blur sm:hidden">
+        <CTA className="w-full !py-4 !text-base" source="sticky_mobile" />
       </div>
     </main>
   );
