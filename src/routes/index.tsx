@@ -78,10 +78,10 @@ function CTA({ label = "ENTRAR NO GRUPO VIP", className = "", source }: { label?
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => track("click_whatsapp", { source, label })}
-      className={`inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-bold text-whatsapp-foreground shadow-[var(--shadow-cta)] transition-transform hover:scale-[1.03] active:scale-100 animate-pulse-glow ${className}`}
+      className={`inline-flex items-center justify-center gap-3 rounded-full px-10 py-5 text-lg font-black uppercase tracking-wide text-whatsapp-foreground shadow-[var(--shadow-cta)] ring-4 ring-primary/25 transition-transform hover:scale-[1.04] active:scale-100 animate-pulse-glow ${className}`}
       style={{ background: "var(--gradient-cta)" }}
     >
-      <MessageCircle className="h-5 w-5" />
+      <MessageCircle className="h-6 w-6" />
       {label}
     </a>
   );
