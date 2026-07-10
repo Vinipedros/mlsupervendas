@@ -61,24 +61,41 @@ export const Route = createFileRoute("/")({
   }),
 });
 
+const COUNTDOWN_MINUTES = 30;
+const COUNTDOWN_KEY = "mlsv_countdown_end";
+
 function useDailyCountdown() {
   const [now, setNow] = useState<Date | null>(null);
+  const [end, setEnd] = useState<number | null>(null);
+
   useEffect(() => {
+    let target: number;
+    try {
+      const stored = Number(sessionStorage.getItem(COUNTDOWN_KEY));
+      if (stored && stored > Date.now()) {
+        target = stored;
+      } else {
+        target = Date.now() + COUNTDOWN_MINUTES * 60 * 1000;
+        sessionStorage.setItem(COUNTDOWN_KEY, String(target));
+      }
+    } catch {
+      target = Date.now() + COUNTDOWN_MINUTES * 60 * 1000;
+    }
+    setEnd(target);
     setNow(new Date());
     const i = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(i);
   }, []);
+
   return useMemo(() => {
-    if (!now) return { h: "--", m: "--", s: "--" };
-    const end = new Date(now);
-    end.setHours(23, 59, 59, 999);
-    const diff = Math.max(0, Math.floor((end.getTime() - now.getTime()) / 1000));
+    if (!now || !end) return { h: "--", m: "--", s: "--" };
+    const diff = Math.max(0, Math.floor((end - now.getTime()) / 1000));
     return {
       h: String(Math.floor(diff / 3600)).padStart(2, "0"),
       m: String(Math.floor((diff % 3600) / 60)).padStart(2, "0"),
       s: String(diff % 60).padStart(2, "0"),
     };
-  }, [now]);
+  }, [now, end]);
 }
 
 function CTA({
