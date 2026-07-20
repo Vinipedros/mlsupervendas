@@ -209,7 +209,7 @@ function Landing() {
           {[
             { icon: Zap, title: "Ofertas relâmpago", desc: "Antes de esgotar" },
             { icon: BadgePercent, title: "Cupons exclusivos", desc: "Só quem tá no grupo" },
-            { icon: BellRing, title: "3 a 8 achados/dia", desc: "Curados, sem spam" },
+            { icon: BellRing, title: "até 50 achados/dia", desc: "Curados, sem spam" },
           ].map((b) => (
             <div
               key={b.title}
@@ -257,7 +257,7 @@ function Landing() {
           {[
             { n: "1", t: "Toque no botão", d: "Abre direto o WhatsApp" },
             { n: "2", t: "Entre no grupo", d: "Grátis, em 5 segundos" },
-            { n: "3", t: "Receba os achados", d: "3 a 8 ofertas por dia" },
+            { n: "3", t: "Receba os achados", d: "até 50 ofertas por dia" },
           ].map((s) => (
             <div key={s.n} className="rounded-2xl bg-card p-5 text-center ring-1 ring-border">
               <div
