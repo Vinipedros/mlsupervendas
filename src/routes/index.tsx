@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
   Flame,
-  Clock,
   MessageCircle,
   ShieldCheck,
   Zap,
@@ -12,10 +11,6 @@ import {
   Star,
 } from "lucide-react";
 
-import foneImg from "@/assets/fone-bluetooth.jpg";
-import airFryerImg from "@/assets/air-fryer.jpg";
-import smartTvImg from "@/assets/smart-tv.jpg";
-import smartphoneImg from "@/assets/smartphone.jpg";
 import { captureUtms, track } from "@/lib/tracking";
 
 const WHATSAPP_URL = "https://chat.whatsapp.com/CLpyNGRekq2Jjx5PxH3Nxa?mode=gi_t";
