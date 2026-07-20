@@ -32,32 +32,32 @@
 
 :root {
   --radius: 1rem;
-  /* Minimal + vibrant */
-  --background: oklch(0.99 0.005 100);
-  --foreground: oklch(0.18 0.02 260);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.02 260);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.02 260);
+  /* Dark + vibrant accents */
+  --background: oklch(0.08 0.01 260);
+  --foreground: oklch(0.99 0.005 100);
+  --card: oklch(0.15 0.01 260);
+  --card-foreground: oklch(0.99 0.005 100);
+  --popover: oklch(0.15 0.01 260);
+  --popover-foreground: oklch(0.99 0.005 100);
 
   --primary: oklch(0.72 0.22 150);        /* vibrant green */
-  --primary-foreground: oklch(0.15 0.02 150);
-  --secondary: oklch(0.96 0.01 260);
-  --secondary-foreground: oklch(0.18 0.02 260);
-  --muted: oklch(0.96 0.01 260);
-  --muted-foreground: oklch(0.5 0.02 260);
+  --primary-foreground: oklch(0.08 0.01 150);
+  --secondary: oklch(0.18 0.01 260);
+  --secondary-foreground: oklch(0.99 0.005 100);
+  --muted: oklch(0.18 0.01 260);
+  --muted-foreground: oklch(0.65 0.02 260);
   --accent: oklch(0.68 0.24 25);          /* vibrant coral */
   --accent-foreground: oklch(0.99 0.005 100);
   --destructive: oklch(0.65 0.24 27);
   --destructive-foreground: oklch(0.99 0.005 100);
-  --border: oklch(0.92 0.008 260);
-  --input: oklch(0.92 0.008 260);
+  --border: oklch(0.22 0.01 260);
+  --input: oklch(0.22 0.01 260);
   --ring: oklch(0.72 0.22 150);
 
   --whatsapp: oklch(0.72 0.22 150);
-  --whatsapp-foreground: oklch(0.15 0.02 150);
+  --whatsapp-foreground: oklch(0.08 0.01 150);
 
-  --gradient-hero: linear-gradient(180deg, oklch(0.99 0.005 100), oklch(0.97 0.02 150 / 0.4));
+  --gradient-hero: linear-gradient(180deg, oklch(0.08 0.01 260), oklch(0.12 0.02 150 / 0.6));
   --gradient-cta: linear-gradient(135deg, oklch(0.72 0.22 150), oklch(0.65 0.2 155));
   --shadow-cta: 0 12px 32px -8px oklch(0.72 0.22 150 / 0.5);
 }
