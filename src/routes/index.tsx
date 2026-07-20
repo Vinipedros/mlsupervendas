@@ -143,7 +143,7 @@ function Landing() {
   }, []);
 
   return (
-    <main className="min-h-screen text-foreground" style={{ background: "var(--gradient-hero)" }}>
+    <main className="min-h-screen bg-background text-foreground" style={{ background: "var(--gradient-hero)" }}>
       {/* Scarcity bar */}
       <div className="w-full bg-accent py-2 text-center text-xs font-bold uppercase tracking-wide text-accent-foreground">
         <span className="inline-flex items-center gap-2">
