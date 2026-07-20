@@ -45,18 +45,6 @@ export const Route = createFileRoute("/")({
           url: "https://mlsupervendas.lovable.app/",
         }),
       },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: [
-            { "@type": "Question", name: "É grátis?", acceptedAnswer: { "@type": "Answer", text: "Sim, 100% gratuito." } },
-            { "@type": "Question", name: "Quantas mensagens por dia?", acceptedAnswer: { "@type": "Answer", text: "De 3 a 8, só os melhores achadinhos." } },
-            { "@type": "Question", name: "Posso sair quando quiser?", acceptedAnswer: { "@type": "Answer", text: "Sim, é só sair do grupo." } },
-          ],
-        }),
-      },
     ],
   }),
 });
@@ -244,53 +232,6 @@ function Landing() {
         </div>
       </section>
 
-      {/* Products */}
-      <section className="mx-auto max-w-5xl px-5 pb-16">
-        <h2 className="text-center text-2xl font-black sm:text-3xl">Achadinhos de ontem</h2>
-        <p className="mt-2 text-center text-sm text-muted-foreground">
-          Toque no produto e receba os próximos no WhatsApp
-        </p>
-        <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {[
-            { img: foneImg, name: "Fone Bluetooth", from: "R$ 129", price: "R$ 29", off: "-77%" },
-            { img: airFryerImg, name: "Air Fryer 4L", from: "R$ 499", price: "R$ 189", off: "-62%" },
-            { img: smartTvImg, name: 'Smart TV 50"', from: "R$ 2.899", price: "R$ 1.499", off: "-48%" },
-            { img: smartphoneImg, name: "Smartphone 128GB", from: "R$ 1.999", price: "R$ 899", off: "-55%" },
-          ].map((p) => (
-            <a
-              key={p.name}
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("click_whatsapp", { source: "product_card", product: p.name })}
-              className="group block overflow-hidden rounded-2xl bg-card ring-1 ring-border transition hover:-translate-y-1 hover:ring-primary/60 hover:shadow-[var(--shadow-cta)]"
-            >
-              <div className="relative">
-                <img
-                  src={p.img}
-                  alt={p.name}
-                  loading="lazy"
-                  className="h-40 w-full object-cover transition group-hover:scale-105"
-                />
-                <span className="absolute top-2 right-2 rounded-full bg-accent px-2 py-0.5 text-[10px] font-black text-accent-foreground">
-                  {p.off}
-                </span>
-                <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold text-primary-foreground shadow-lg">
-                  <MessageCircle className="h-3 w-3" /> Pegar no grupo
-                </span>
-              </div>
-              <div className="p-4">
-                <p className="text-xs text-muted-foreground">{p.name}</p>
-                <div className="mt-1 flex items-baseline gap-2">
-                  <span className="text-xs text-muted-foreground line-through">{p.from}</span>
-                  <span className="text-lg font-black text-primary">{p.price}</span>
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-
       {/* Testimonials */}
       <section className="mx-auto max-w-3xl px-5 pb-16">
         <h2 className="text-center text-2xl font-black sm:text-3xl">Quem tá no grupo, ama</h2>
@@ -333,30 +274,6 @@ function Landing() {
               <p className="mt-3 text-sm font-bold">{s.t}</p>
               <p className="text-xs text-muted-foreground">{s.d}</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="mx-auto max-w-2xl px-5 pb-16">
-        <h2 className="text-center text-2xl font-black sm:text-3xl">Dúvidas rápidas</h2>
-        <div className="mt-8 space-y-3">
-          {[
-            { q: "É grátis mesmo?", a: "Sim. 100% gratuito, sem pegadinha." },
-            { q: "Vou receber spam?", a: "Não. Só admins postam, de 3 a 8 achadinhos por dia." },
-            { q: "Como vocês ganham?", a: "Somos afiliados. Você paga o mesmo preço, nós ganhamos comissão da loja." },
-            { q: "Posso sair depois?", a: "Claro, é só sair do grupo. Zero burocracia." },
-          ].map((f) => (
-            <details
-              key={f.q}
-              className="group rounded-2xl bg-card p-4 ring-1 ring-border open:ring-primary/40"
-            >
-              <summary className="flex cursor-pointer items-center justify-between text-sm font-bold">
-                {f.q}
-                <span className="text-primary transition group-open:rotate-45">+</span>
-              </summary>
-              <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
-            </details>
           ))}
         </div>
       </section>
