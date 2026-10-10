@@ -61,7 +61,7 @@ export function track(event: string, params: Record<string, unknown> = {}) {
   try {
     if (window.fbq) {
       if (event === "lead") window.fbq("track", "Lead", params);
-      else if (event === "click_whatsapp") window.fbq("track", "Contact", params);
+      else if (event === "click_whatsapp") window.fbq("track", "Lead", params);
       else window.fbq("trackCustom", event, params);
     }
   } catch {
