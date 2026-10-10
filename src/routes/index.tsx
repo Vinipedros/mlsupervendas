@@ -158,8 +158,8 @@ function Landing() {
         </span>
 
         <h1 className="mt-6 text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">
-          Economize até <span className="text-accent">70%</span> em achadinhos{" "}
-          <span className="text-primary">no seu WhatsApp</span>
+          Entre agora e economize até <span className="text-accent">70%</span> em ofertas{" "}
+          <span className="text-primary">diretamente no seu WhatsApp</span>
         </h1>
 
         <p className="mt-5 text-base text-muted-foreground sm:text-lg">
